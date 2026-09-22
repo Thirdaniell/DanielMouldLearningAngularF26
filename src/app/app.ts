@@ -9,4 +9,7 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('DanielMouldLearningAngularF2');
+
+  Birthday:String = "September 27";
+  Age:number = 19;
 }
