@@ -12,6 +12,8 @@
         <p>They have won a Championship before</p>
       } @else if (!basketball.hasWonChampionship) {
         <p>This team is buns</p>
+        <app-basketball-list></app-basketball-list>
+        <app-basketball-list-item></app-basketball-list-item>
       }
       <button class="toggle-botton" (click)="toggleChampionshipsWon(basketball)">Toggle Championship</button>
     </div>

@@ -1,11 +1,14 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Basketball } from './shard/models/Basketball';
+import { BasketballList } from './basketball-list/basketball-list';
+import { BasketballListItem } from './basketball-list-item/basketball-list-item';
 
 @Component({
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
+  imports: [BasketballList, BasketballListItem],
 })
 export class App {
   protected readonly title = signal('DanielMouldLearningAngularF26');
@@ -62,6 +65,6 @@ export class App {
   ];
 
   protected toggleChampionshipsWon(basketball: Basketball): void {
-    basketball.hasWonChampionship = !basketball.hasWonChampionship
+    basketball.hasWonChampionship = !basketball.hasWonChampionship;
   }
 }

@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { Basketball } from '../shard/models/Basketball';
 
 @Component({
   imports: [],
@@ -6,4 +7,7 @@ import { Component } from '@angular/core';
   styleUrl: './basketball-list-item.css',
   templateUrl: './basketball-list-item.html',
 })
-export class BasketballListItem {}
+export class BasketballListItem {
+  Basketball = input.required<Basketball>();
+
+}
