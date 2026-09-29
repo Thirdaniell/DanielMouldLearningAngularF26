@@ -1,1 +1,9 @@
-<p>basketball-list works!</p>
+<p>Basketball List</p>
+
+<div class="test">
+  @for (basketball of basketballList ; track basketball.id) {
+    <app-basketball-list-item [Basketball]="basketball"></app-basketball-list-item>
+  } @empty {
+    <p>No more teams to Display</p>
+  }
+</div>

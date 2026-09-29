@@ -1,14 +1,15 @@
 import { Component } from '@angular/core';
-import { Basketball } from '../shard/models/Basketball';
+import { basketball } from '../shard/models/basketball';
+import { BasketballListItem } from '../basketball-list-item/basketball-list-item';
 
 @Component({
-  imports: [],
+  imports: [BasketballListItem],
   selector: 'app-basketball-list',
   styleUrl: './basketball-list.css',
   templateUrl: './basketball-list.html',
 })
 export class BasketballList {
-  protected basketballList: Basketball[] = [
+  protected basketballList: basketball[] = [
     {
       id: 1,
       teamName: 'Lakers',

@@ -1,4 +1,4 @@
-export interface Basketball {
+export interface basketball {
   id: number;
   teamName: string;
   city: string;

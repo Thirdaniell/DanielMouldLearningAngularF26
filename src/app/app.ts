@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Basketball } from './shard/models/Basketball';
+import { basketball } from './shard/models/basketball';
 import { BasketballList } from './basketball-list/basketball-list';
 import { BasketballListItem } from './basketball-list-item/basketball-list-item';
 
@@ -13,7 +13,7 @@ import { BasketballListItem } from './basketball-list-item/basketball-list-item'
 export class App {
   protected readonly title = signal('DanielMouldLearningAngularF26');
 
-  protected basketballList: Basketball[] = [
+  protected basketballList: basketball[] = [
     {
       id: 1,
       teamName: 'Lakers',
@@ -64,7 +64,7 @@ export class App {
     },
   ];
 
-  protected toggleChampionshipsWon(basketball: Basketball): void {
+  protected toggleChampionshipsWon(basketball: basketball): void {
     basketball.hasWonChampionship = !basketball.hasWonChampionship;
   }
 }

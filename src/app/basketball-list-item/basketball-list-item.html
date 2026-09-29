@@ -1,1 +1,16 @@
-<p>basketball-list-item works!</p>
+<h2>{{Basketball().city}}</h2>
+@switch (Basketball().teamName) {
+  @case ('Lakers') {<span class="badge Lakers">Lakers</span>}
+  @case ('Celtics') {<span class="badge Celtics">Celtics</span>}
+  @case ('Bulls') {<span class="badge Bulls">Bulls</span>}
+  @case ('Knicks') {<span class= "badge Knicks">Knicks</span>}
+  @case ('Spurs') {<span class="badge Spurs">Spurs</span>}
+  @case ('76ers') {<span class="badge 76ers">76ers</span>}
+  @default {<span class="badge">Basketball</span>}
+}
+
+@if (Basketball().hasWonChampionship !== undefined) {
+  <p>Has Won Championship: {{Basketball().hasWonChampionship}}</p>
+} @else {
+  <p>This team hasn't won a Championship before</p>
+}

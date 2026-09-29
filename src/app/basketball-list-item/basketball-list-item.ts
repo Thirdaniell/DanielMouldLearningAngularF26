@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { Basketball } from '../shard/models/Basketball';
+import { basketball } from '../shard/models/basketball';
 
 @Component({
   imports: [],
@@ -8,6 +8,6 @@ import { Basketball } from '../shard/models/Basketball';
   templateUrl: './basketball-list-item.html',
 })
 export class BasketballListItem {
-  Basketball = input.required<Basketball>();
+  Basketball = input.required<basketball>();
 
 }
