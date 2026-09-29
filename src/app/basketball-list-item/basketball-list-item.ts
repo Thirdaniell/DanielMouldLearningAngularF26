@@ -1,5 +1,6 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { basketball } from '../shard/models/basketball';
+import { basketballEvent } from '../shard/models/basketball-event';
 
 @Component({
   imports: [],
@@ -9,5 +10,14 @@ import { basketball } from '../shard/models/basketball';
 })
 export class BasketballListItem {
   Basketball = input.required<basketball>();
+  basketballEvent = output<basketballEvent>();
+  protected readonly output = output;
 
+  open() {
+    this.basketballEvent.emit({ id: this.Basketball().id, action: 'opened' });
+  }
+
+  favourite() {
+    this.basketballEvent.emit({ id: this.Basketball().id, action: 'favourited' });
+  }
 }
