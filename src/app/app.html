@@ -1,23 +1,6 @@
 <div class="container">
   <h2>Basketball List</h2>
 
-  @for (basketball of basketballList; track basketball.id) {
-    <div class="basketball-card">
-      <h3>{{ basketball.teamName }} </h3>
-      <p>{{ basketball.city }}</p>
-      <p>{{ basketball.yearCreated }}</p>
-      <p>{{ basketball.hasWonChampionship }}</p>
-      <p>{{basketball.numOfPlayers}}</p>
-      @if (basketball.hasWonChampionship) {
-        <p>They have won a Championship before</p>
-      } @else if (!basketball.hasWonChampionship) {
-        <p>This team is buns</p>
-        <app-basketball-list></app-basketball-list>
-        <app-basketball-list-item></app-basketball-list-item>
-      }
-      <button class="toggle-botton" (click)="toggleChampionshipsWon(basketball)">Toggle Championship</button>
-    </div>
-  } @empty {
-    <p>No Teams left in the List</p>
-  }
+  <app-basketball-list></app-basketball-list>
+
 </div>
