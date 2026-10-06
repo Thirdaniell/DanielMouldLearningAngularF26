@@ -1,4 +1,4 @@
-  import {Service, signal } from '@angular/core';
+  import {computed, effect, Service, signal } from '@angular/core';
 import { basketball } from '../shard/models/basketball';
 
 
@@ -56,5 +56,17 @@ export class Basketball {
   ]);
   //read only
   basketballList = this.team.asReadonly();
+
+  constructor() {
+    effect(() => {
+      console.log("Number of teams:", this.basketballList().length)
+    })
+  }
+
+  filterYear = computed(() =>
+      this.basketballList().filter(team => team.yearCreated > 1950));
+  addTeam(newTeam:basketball): void {
+    this.team.update((list) => [...list,newTeam]);
+  }
 }
 

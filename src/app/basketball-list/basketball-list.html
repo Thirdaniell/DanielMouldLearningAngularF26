@@ -6,4 +6,12 @@
   } @empty {
     <p>No more teams to Display</p>
   }
+  <button (click)="addTestTeam()">Add Team</button>
+
+  <h3>Filtered Year: {{ filterYear().length }}</h3>
+  @for (team of filterYear(); track team.id) {
+    <p>{{ team.teamName }}</p>
+  } @empty {
+    <p>None match</p>
+  }
 </div>
