@@ -64,9 +64,15 @@ export class Basketball {
   }
 
   filterYear = computed(() =>
-      this.basketballList().filter(team => team.yearCreated > 1950));
+      this.basketballList().filter(team => team.yearCreated > 1960));
+  filterCount = computed(() => this.filterYear().length);
   addTeam(newTeam:basketball): void {
     this.team.update((list) => [...list,newTeam]);
   }
+
+  removeTeam(id: number): void {
+    this.team.update(list => list.filter(team => team.id !== id))
+  }
+
 }
 

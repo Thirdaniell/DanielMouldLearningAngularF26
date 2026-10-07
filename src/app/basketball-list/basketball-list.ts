@@ -1,6 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { BasketballListItem } from '../basketball-list-item/basketball-list-item';
 import { Basketball } from '../services/basketball';
+import {basketballEvent} from "../shard/models/basketball-event";
 
 @Component({
   imports: [BasketballListItem],
@@ -8,13 +9,31 @@ import { Basketball } from '../services/basketball';
   styleUrl: './basketball-list.css',
   templateUrl: './basketball-list.html',
 })
-export class BasketballList {
+export class BasketballList implements OnInit {
+  ngOnInit(): void {
+    console.log('Basketball List is ready')
+  }
+
   private basketballService = inject(Basketball);
   protected basketballList = this.basketballService.basketballList;
 
   protected filterYear = this.basketballService.filterYear;
+  protected filterCount = this.basketballService.filterCount;
 
   protected addTestTeam(): void {
-    this.basketballService.addTeam({id: 7, teamName: 'Warriors', city: 'Golden State', yearCreated: 1946, hasWonChampionship: true, numOfPlayers: 15,})
+    this.basketballService.addTeam({
+      id: 7,
+      teamName: 'Warriors',
+      city: 'Golden State',
+      yearCreated: 1970,
+      hasWonChampionship: true,
+      numOfPlayers: 15,
+    });
+  }
+
+  protected onBasketballEvent(event: basketballEvent) {
+    if (event.action === 'removed') {
+      this.basketballService.removeTeam(event.id);
+    }
   }
 }

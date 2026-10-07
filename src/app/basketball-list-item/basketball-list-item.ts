@@ -20,4 +20,9 @@ export class BasketballListItem {
   favourite() {
     this.basketballEvent.emit({ id: this.Basketball().id, action: 'favourited' });
   }
+
+  remove(event: MouseEvent) {
+    event.stopPropagation();
+    this.basketballEvent.emit({ id: this.Basketball().id, action: 'removed'})
+  }
 }

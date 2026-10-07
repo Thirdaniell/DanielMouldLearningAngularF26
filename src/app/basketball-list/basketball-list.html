@@ -2,16 +2,17 @@
 
 <div class="test">
   @for (basketball of basketballList(); track basketball.id) {
-    <app-basketball-list-item [Basketball]="basketball"></app-basketball-list-item>
+    <app-basketball-list-item [Basketball]="basketball" (basketballEvent)="onBasketballEvent($event)"></app-basketball-list-item>
   } @empty {
     <p>No more teams to Display</p>
   }
   <button (click)="addTestTeam()">Add Team</button>
 
-  <h3>Filtered Year: {{ filterYear().length }}</h3>
+  <h3>Filtered Year: {{ filterCount() }}</h3>
   @for (team of filterYear(); track team.id) {
     <p>{{ team.teamName }}</p>
   } @empty {
     <p>None match</p>
   }
+
 </div>
