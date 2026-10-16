@@ -1,9 +1,11 @@
-  import {computed, effect, Service, signal } from '@angular/core';
+  import { computed, effect, inject, Service, signal } from '@angular/core';
 import { basketball } from '../shard/models/basketball';
+  import { BBALL_CONFIG } from '../shard/config/basketball-config';
 
 
 @Service()
 export class Basketball {
+  private config = inject(BBALL_CONFIG);
   private team = signal<basketball[]>([
     {
       id: 1,
@@ -59,20 +61,18 @@ export class Basketball {
 
   constructor() {
     effect(() => {
-      console.log("Number of teams:", this.basketballList().length)
-    })
+      console.log('Number of teams:', this.basketballList().length);
+    });
   }
 
-  filterYear = computed(() =>
-      this.basketballList().filter(team => team.yearCreated > 1960));
+  filterYear = computed(() => this.basketballList().filter((team) => team.yearCreated > this.config.minYearCreated));
   filterCount = computed(() => this.filterYear().length);
-  addTeam(newTeam:basketball): void {
-    this.team.update((list) => [...list,newTeam]);
+  addTeam(newTeam: basketball): void {
+    this.team.update((list) => [...list, newTeam]);
   }
 
   removeTeam(id: number): void {
-    this.team.update(list => list.filter(team => team.id !== id))
+    this.team.update((list) => list.filter((team) => team.id !== id));
   }
-
 }
 
