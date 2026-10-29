@@ -1,0 +1,9 @@
+@if (basketballDetail(); as b) {
+  <h2>{{b.teamName}}</h2>
+  <p>City: {{b.city}}</p>
+  <p>Created: {{b.yearCreated}}</p>
+  <p>Has won a Champion: {{b.hasWonChampionship}}</p>
+  <p>Number of Players: {{b.numOfPlayers}}</p>
+} @else {
+  <p>No more teams Here</p>
+}

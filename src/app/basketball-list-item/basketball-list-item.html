@@ -15,6 +15,12 @@
   <p>This team hasn't won a Championship before</p>
 }
 
+
+  <a [routerLink]="['/Basketball', Basketball().id]">
+    {{ Basketball().teamName }}
+  </a>
+
+
 <button (click)="open()">Open</button>
 <button (click)="favourite()">Favorite</button>
 <button (click)="remove($event)">Remove</button>
