@@ -1,6 +1,11 @@
 <div class="container">
-  <h2>Basketball List</h2>
+  <h2>Basketball Teams</h2>
 
-  <app-basketball-list></app-basketball-list>
+  <nav>
+    <a routerLink="/Basketball" routerLinkActive="active">Teams</a>
+    <a routerLink="/add-team" routerLinkActive="active">Add Team</a>
+  </nav>
+
+  <router-outlet />
 
 </div>

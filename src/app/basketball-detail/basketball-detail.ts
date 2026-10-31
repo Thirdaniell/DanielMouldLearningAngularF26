@@ -10,11 +10,11 @@ import { Basketball } from '../services/basketball';
 
 
 export class BasketballDetail {
-  basketballId = input.required<number>;
+  basketballId = input.required<string>();
 
   private service = inject(Basketball);
 
-  basketballDetail = computed(() => this.service.basketballList().find(b => b.id === Number(this.basketballId)))
+  basketballDetail = computed(() => this.service.basketballList().find(b => b.id === Number(this.basketballId())))
 
-  protected readonly Basketball = Basketball;
+
 }

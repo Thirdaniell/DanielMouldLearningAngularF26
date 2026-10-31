@@ -1,12 +1,11 @@
 import { Component, signal } from '@angular/core';
-import { BasketballList } from './basketball-list/basketball-list';
-import { BasketballListItem } from './basketball-list-item/basketball-list-item';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
-  imports: [BasketballList],
+  imports: [ RouterOutlet, RouterLinkActive, RouterLink],
 })
 export class App {
   protected readonly title = signal('DanielMouldLearningAngularF26');

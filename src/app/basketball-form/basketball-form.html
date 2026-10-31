@@ -1,0 +1,24 @@
+<h2>Add Team</h2>
+<form [formGroup]="basketballForm" (ngSubmit)="onSubmit()">
+  <input formControlName="teamName" placeholder="Team Name">
+  @if (basketballForm.controls['teamName'].touched) {
+    @if (basketballForm.controls['teamName'].hasError('required')) {
+      <p class="error">Team name is required.</p>
+    }
+    @if (basketballForm.controls['teamName'].hasError('minlength')) {
+      <p class="error">Team name must be at least 2 Characters</p>
+    }
+  }
+  <input formControlName="city" placeholder="City">
+  @if (basketballForm.controls['city'].touched && basketballForm.controls['city'].hasError('required')) {
+      <p class="error">City is required</p>
+  }
+  <input type="number" formControlName="yearCreated" placeholder="Found year">
+  <label>
+    <input type="checkbox" formControlName="hasWonChampionship">
+    Has won a Championship
+  </label>
+  <input type="number" formControlName="numOfPlayers" placeholder="Num of Players">
+
+  <button type="submit" [disabled]="basketballForm.invalid">Add Team</button>
+</form>
