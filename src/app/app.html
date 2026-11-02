@@ -4,6 +4,9 @@
   <nav>
     <a routerLink="/Basketball" routerLinkActive="active">Teams</a>
     <a routerLink="/add-team" routerLinkActive="active">Add Team</a>
+    <button (click)="lock.toggle()">
+      {{lock.guardEnabled() ? 'Unlock Editing' : 'Lock Editing'}}
+    </button>
   </nav>
 
   <router-outlet />

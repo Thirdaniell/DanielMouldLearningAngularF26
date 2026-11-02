@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import {EditLock} from './services/edit-lock';
 
 @Component({
   selector: 'app-root',
@@ -8,5 +9,6 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   imports: [ RouterOutlet, RouterLinkActive, RouterLink],
 })
 export class App {
+  protected lock = inject(EditLock);
   protected readonly title = signal('DanielMouldLearningAngularF26');
 }
