@@ -27,6 +27,10 @@
   </label>
   <input type="number" formControlName="numOfPlayers" placeholder="Num of Players">
 
+  @if ((basketballForm.controls['teamName'].touched || basketballForm.controls['city'].touched)
+  && basketballForm.hasError('sameAsCity')) {
+    <p class="error">Team name can't be the same as the city.</p>
+  }
   <button type="submit" [disabled]="basketballForm.invalid">
     {{basketballId() ? 'Save Changes' : 'Add Team'}}
   </button>

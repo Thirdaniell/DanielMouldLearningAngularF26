@@ -19,6 +19,15 @@ function notInFuture(control: AbstractControl): ValidationErrors | null {
   return null;
 }
 
+function nameNotCity(group: AbstractControl): ValidationErrors | null {
+  const name =group.get('teamName')?.value;
+  const city = group.get('city')?.value;
+  if (name && city && name === city) {
+    return { sameAsCity: true};
+  }
+  return null;
+}
+
 @Component({
   imports: [ReactiveFormsModule],
   selector: 'app-basketball-form',
@@ -38,7 +47,9 @@ export class BasketballForm {
     yearCreated: [2000, [notInFuture]],
     hasWonChampionship: [false],
     numOfPlayers: [15],
-  });
+  },
+    {validators: nameNotCity}
+  );
   constructor() {
     effect(() => {
       const id = this.basketballId();
