@@ -1,13 +1,23 @@
 import { Component, effect, inject, input } from '@angular/core';
 import {
+  AbstractControl,
   FormBuilder,
   FormGroup,
   ReactiveFormsModule,
+  ValidationErrors,
   Validators,
 } from '@angular/forms';
 import {Basketball} from '../services/basketball';
 import { Router } from '@angular/router';
 
+function notInFuture(control: AbstractControl): ValidationErrors | null {
+  const year = control.value;
+  const thisYear = new Date().getFullYear();
+  if (year > thisYear) {
+    return {futureYear: true}
+  }
+  return null;
+}
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -25,7 +35,7 @@ export class BasketballForm {
   basketballForm: FormGroup = this.fb.group({
     teamName: ['', [Validators.required, Validators.minLength(2)]],
     city: ['', [Validators.required]],
-    yearCreated: [2000],
+    yearCreated: [2000, [notInFuture]],
     hasWonChampionship: [false],
     numOfPlayers: [15],
   });

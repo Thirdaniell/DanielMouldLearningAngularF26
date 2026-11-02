@@ -18,6 +18,9 @@
       <p class="error">City is required</p>
   }
   <input type="number" formControlName="yearCreated" placeholder="Found year">
+  @if (basketballForm.controls['yearCreated'].touched && basketballForm.controls['yearCreated'].hasError('futureYear')) {
+    <p class="error">Founded year can't be in the future.</p>
+  }
   <label>
     <input type="checkbox" formControlName="hasWonChampionship">
     Has won a Championship
