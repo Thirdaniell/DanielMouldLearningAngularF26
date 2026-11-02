@@ -20,6 +20,7 @@
     {{ Basketball().teamName }}
   </a>
 
+<a [routerLink]="['/Basketball/edit', Basketball().id]">Edit</a>
 
 <button (click)="open()">Open</button>
 <button (click)="favourite()">Favorite</button>

@@ -1,4 +1,8 @@
-<h2>Add Team</h2>
+@if (basketballId()) {
+  <h2>Edit Team</h2>
+} @else {
+  <h2>Add Team</h2>
+}
 <form [formGroup]="basketballForm" (ngSubmit)="onSubmit()">
   <input formControlName="teamName" placeholder="Team Name">
   @if (basketballForm.controls['teamName'].touched) {
@@ -20,5 +24,7 @@
   </label>
   <input type="number" formControlName="numOfPlayers" placeholder="Num of Players">
 
-  <button type="submit" [disabled]="basketballForm.invalid">Add Team</button>
+  <button type="submit" [disabled]="basketballForm.invalid">
+    {{basketballId() ? 'Save Changes' : 'Add Team'}}
+  </button>
 </form>

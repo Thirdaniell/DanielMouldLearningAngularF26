@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, effect, inject, input } from '@angular/core';
 import {
   FormBuilder,
   FormGroup,
@@ -6,6 +6,7 @@ import {
   Validators,
 } from '@angular/forms';
 import {Basketball} from '../services/basketball';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -17,6 +18,9 @@ import {Basketball} from '../services/basketball';
 export class BasketballForm {
   private fb = inject(FormBuilder);
   private service = inject(Basketball);
+  private router = inject(Router)
+
+  basketballId = input<string>();
 
   basketballForm: FormGroup = this.fb.group({
     teamName: ['', [Validators.required, Validators.minLength(2)]],
@@ -25,6 +29,17 @@ export class BasketballForm {
     hasWonChampionship: [false],
     numOfPlayers: [15],
   });
+  constructor() {
+    effect(() => {
+      const id = this.basketballId();
+      if (id) {
+        const team = this.service.basketballList().find(t => t.id ===Number(id));
+        if (team) {
+          this.basketballForm.patchValue(team);
+        }
+      }
+    });
+  }
   protected onSubmit() {
 
     if (this.basketballForm.invalid) {
@@ -32,10 +47,15 @@ export class BasketballForm {
     }
 
     const value = this.basketballForm.getRawValue();
+    const id = this.basketballId();
 
-    this.service.addTeam({id: Date.now(), ...value});
-
-    this.basketballForm.reset({yearCreated: 2000, hasWonChampionship: false});
+    if (id) {
+      this.service.updateTeam({id: Number(id), ...value})
+      this.router.navigate(['/Basketball', id])
+    }else {
+      this.service.addTeam({id: Date.now(), ...value});
+      this.basketballForm.reset({yearCreated: 2000, hasWonChampionship: false, numOfPlayers: 15});
+    }
   }
 }
 

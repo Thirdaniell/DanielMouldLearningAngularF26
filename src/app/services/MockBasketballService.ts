@@ -75,4 +75,8 @@ export class MockBasketball {
   removeTeam(id: number): void {
     this.team.update((list) => list.filter((team) => team.id !== id));
   }
+
+  updateTeam(editedTeam: basketball): void {
+    this.team.update((list) => list.map((team) => (team.id === editedTeam.id ? editedTeam : team)));
+  }
 }
