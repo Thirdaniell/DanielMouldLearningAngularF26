@@ -57,3 +57,12 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## API
+
+This app uses TheSportsDB, a free community-built sports database API. Instead of using hard-coded data, the app pulls real NBA team info (team name, location, year formed, and ID) to populate the team list, detail pages, and edit forms.
+
+[Documentation](https://www.thesportsdb.com/documentation)
+
+Example request: 
+https://www.thesportsdb.com/api/v1/json/123/search_all_teams.php?l=NBA

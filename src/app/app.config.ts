@@ -8,10 +8,11 @@ import { Basketball } from './services/basketball';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes,withComponentInputBinding()),
-    { provide: BBALL_CONFIG,
+    provideRouter(routes, withComponentInputBinding()),
+    {
+      provide: BBALL_CONFIG,
       useValue: {
-        apiBaseUrl: 'https://nba.example.com/api',
+        apiBaseUrl: 'https://www.thesportsdb.com/api/v1/json/123',
         minYearCreated: 1960,
       },
     },
