@@ -54,7 +54,7 @@ export class BasketballForm {
     effect(() => {
       const id = this.basketballId();
       if (id) {
-        const team = this.service.basketballList().find(t => t.id ===Number(id));
+        const team = this.service.basketballList().find(t => t.id ===id);
         if (team) {
           this.basketballForm.patchValue(team);
         }
@@ -71,10 +71,10 @@ export class BasketballForm {
     const id = this.basketballId();
 
     if (id) {
-      this.service.updateTeam({id: Number(id), ...value})
+      this.service.updateTeam({id: id, ...value})
       this.router.navigate(['/Basketball', id])
     }else {
-      this.service.addTeam({id: Date.now(), ...value});
+      this.service.addTeam({id: crypto.randomUUID(), ...value});
       this.basketballForm.reset({yearCreated: 2000, hasWonChampionship: false, numOfPlayers: 15});
     }
   }

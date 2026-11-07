@@ -7,7 +7,7 @@ export class MockBasketball {
   private config = inject(BBALL_CONFIG);
   private team = signal<basketball[]>([
     {
-      id: 1,
+      id: '1',
       teamName: 'Mock Team 1',
       city: 'FakeVille',
       yearCreated: 1976,
@@ -15,7 +15,7 @@ export class MockBasketball {
       numOfPlayers: 0,
     },
     {
-      id: 2,
+      id: '2',
       teamName: 'diguiser',
       city: 'Reel City',
       yearCreated: 1940,
@@ -23,7 +23,7 @@ export class MockBasketball {
       numOfPlayers: 42,
     },
     {
-      id: 3,
+      id: '3',
       teamName: 'Buprince charels',
       city: 'Lost Town',
       yearCreated: 1967,
@@ -31,7 +31,7 @@ export class MockBasketball {
       numOfPlayers: 15,
     },
     {
-      id: 4,
+      id: '4',
       teamName: 'SKnickers',
       city: 'New Mars Bar',
       yearCreated: 1946,
@@ -39,7 +39,7 @@ export class MockBasketball {
       numOfPlayers: 20,
     },
     {
-      id: 5,
+      id: '5',
       teamName: 'Spazzers',
       city: 'Wild Nation',
       yearCreated: 1999,
@@ -47,7 +47,7 @@ export class MockBasketball {
       numOfPlayers: 1,
     },
     {
-      id: 6,
+      id: '6',
       teamName: '6_7ers',
       city: 'Dill Phil',
       yearCreated: 1930,
@@ -72,7 +72,7 @@ export class MockBasketball {
     this.team.update((list) => [...list, newTeam]);
   }
 
-  removeTeam(id: number): void {
+  removeTeam(id: string): void {
     this.team.update((list) => list.filter((team) => team.id !== id));
   }
 

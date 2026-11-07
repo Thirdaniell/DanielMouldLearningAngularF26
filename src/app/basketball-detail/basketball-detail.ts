@@ -14,7 +14,7 @@ export class BasketballDetail {
 
   private service = inject(Basketball);
 
-  basketballDetail = computed(() => this.service.basketballList().find(b => b.id === Number(this.basketballId())))
+  basketballDetail = computed(() => this.service.basketballList().find(b => b.id === this.basketballId()))
 
 
 }

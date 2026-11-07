@@ -8,7 +8,7 @@ export class Basketball {
   private config = inject(BBALL_CONFIG);
   private team = signal<basketball[]>([
     {
-      id: 1,
+      id: '1',
       teamName: 'Lakers',
       city: 'Los Angeles',
       yearCreated: 1946,
@@ -16,7 +16,7 @@ export class Basketball {
       numOfPlayers: 15,
     },
     {
-      id: 2,
+      id: '2',
       teamName: 'Celtics',
       city: 'Boston',
       yearCreated: 1946,
@@ -24,7 +24,7 @@ export class Basketball {
       numOfPlayers: 15,
     },
     {
-      id: 3,
+      id: '3',
       teamName: 'Bulls',
       city: 'Chicago',
       yearCreated: 1966,
@@ -32,7 +32,7 @@ export class Basketball {
       numOfPlayers: 15,
     },
     {
-      id: 4,
+      id: '4',
       teamName: 'Knicks',
       city: 'New York',
       yearCreated: 1946,
@@ -40,7 +40,7 @@ export class Basketball {
       numOfPlayers: 15,
     },
     {
-      id: 5,
+      id: '5',
       teamName: 'Spurs',
       city: 'San Antonio',
       yearCreated: 1967,
@@ -48,7 +48,7 @@ export class Basketball {
       numOfPlayers: 15,
     },
     {
-      id: 6,
+      id: '6',
       teamName: '76ers',
       city: 'Philadelphia',
       yearCreated: 1946,
@@ -71,7 +71,7 @@ export class Basketball {
     this.team.update((list) => [...list, newTeam]);
   }
 
-  removeTeam(id: number): void {
+  removeTeam(id: string): void {
     this.team.update((list) => list.filter((team) => team.id !== id));
   }
 

@@ -22,7 +22,7 @@ export class BasketballList implements OnInit {
 
   protected addTestTeam(): void {
     this.basketballService.addTeam({
-      id: 7,
+      id: crypto.randomUUID(),
       teamName: 'Warriors',
       city: 'Golden State',
       yearCreated: 1970,

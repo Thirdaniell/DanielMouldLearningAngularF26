@@ -1,5 +1,5 @@
 export interface basketball {
-  id: number;
+  id: string;
   teamName: string;
   city: string;
   yearCreated: number;

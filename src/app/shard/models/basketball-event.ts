@@ -1,4 +1,4 @@
 export interface basketballEvent {
-  id: number;
+  id: string;
   action: 'opened' | 'favourited' | 'removed';
 }
