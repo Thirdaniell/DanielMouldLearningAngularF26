@@ -72,3 +72,6 @@ https://www.thesportsdb.com/api/v1/json/123/search_all_teams.php?l=NBA
 I chose option A (using HttpClient), mostly due to me having to make less changes in my code (don't get me wrong, it was still a lot).
 What didn't need to change was my  add, edit, remove methods, I changed my id to take in string instead of a number, I also converted the API's data to fit my fields
 I also set defaults for the value that the API doesn't provide (e.g ⇒ hasWonChampionship = false)
+
+#### Data
+My changes are only stored in the app’s memory, and nothing is sent to TheSportsDB API. When the page refreshes, it deletes the data and calls the api for the new unedited data, so the app loads the teams from the API again.
