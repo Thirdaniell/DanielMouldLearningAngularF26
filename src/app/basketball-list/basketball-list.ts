@@ -11,7 +11,7 @@ import {basketballEvent} from "../shard/models/basketball-event";
 })
 export class BasketballList implements OnInit {
   ngOnInit(): void {
-    console.log('Basketball List is ready')
+    console.log('Basketball List is ready');
   }
 
   private basketballService = inject(Basketball);
@@ -19,6 +19,9 @@ export class BasketballList implements OnInit {
 
   protected filterYear = this.basketballService.filterYear;
   protected filterCount = this.basketballService.filterCount;
+
+  loading = this.basketballService.loading;
+  error = this.basketballService.error;
 
   protected addTestTeam(): void {
     this.basketballService.addTeam({

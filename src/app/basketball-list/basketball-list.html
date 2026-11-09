@@ -1,10 +1,16 @@
 <p>Basketball List</p>
 
 <div class="test">
-  @for (basketball of basketballList(); track basketball.id) {
-    <app-basketball-list-item [Basketball]="basketball" (basketballEvent)="onBasketballEvent($event)"></app-basketball-list-item>
-  } @empty {
-    <p>No more teams to Display</p>
+  @if (loading()) {
+    <p>Loading Teams...</p>
+  } @else if (error()) {
+    <p class="error">{{error()}}</p>
+  } @else {
+    @for (basketball of basketballList(); track basketball.id) {
+      <app-basketball-list-item [Basketball]="basketball" (basketballEvent)="onBasketballEvent($event)"></app-basketball-list-item>
+    } @empty {
+      <p>No more teams to Display</p>
+    }
   }
   <button (click)="addTestTeam()">Add Team</button>
 

@@ -1,71 +1,63 @@
-  import { computed, effect, inject, Service, signal } from '@angular/core';
+import { computed, effect, inject, Service, signal } from '@angular/core';
 import { basketball } from '../shard/models/basketball';
-  import { BBALL_CONFIG } from '../shard/config/basketball-config';
-
+import { BBALL_CONFIG } from '../shard/config/basketball-config';
+import { HttpClient } from '@angular/common/http';
+import { map } from 'rxjs';
+import { BasketballApiResponse } from '../shard/models/basketball-api';
 
 @Service()
 export class Basketball {
+  private http = inject(HttpClient);
   private config = inject(BBALL_CONFIG);
-  private team = signal<basketball[]>([
-    {
-      id: '1',
-      teamName: 'Lakers',
-      city: 'Los Angeles',
-      yearCreated: 1946,
-      hasWonChampionship: true,
-      numOfPlayers: 15,
-    },
-    {
-      id: '2',
-      teamName: 'Celtics',
-      city: 'Boston',
-      yearCreated: 1946,
-      hasWonChampionship: true,
-      numOfPlayers: 15,
-    },
-    {
-      id: '3',
-      teamName: 'Bulls',
-      city: 'Chicago',
-      yearCreated: 1966,
-      hasWonChampionship: true,
-      numOfPlayers: 15,
-    },
-    {
-      id: '4',
-      teamName: 'Knicks',
-      city: 'New York',
-      yearCreated: 1946,
-      hasWonChampionship: true,
-      numOfPlayers: 15,
-    },
-    {
-      id: '5',
-      teamName: 'Spurs',
-      city: 'San Antonio',
-      yearCreated: 1967,
-      hasWonChampionship: true,
-      numOfPlayers: 15,
-    },
-    {
-      id: '6',
-      teamName: '76ers',
-      city: 'Philadelphia',
-      yearCreated: 1946,
-      hasWonChampionship: true,
-      numOfPlayers: 15,
-    },
-  ]);
+  private team = signal<basketball[]>([]);
   //read only
   basketballList = this.team.asReadonly();
+  readonly loading = signal(false);
+  readonly error = signal<string | null>(null);
 
   constructor() {
+    this.load();
     effect(() => {
       console.log('Number of teams:', this.basketballList().length);
     });
   }
 
-  filterYear = computed(() => this.basketballList().filter((team) => team.yearCreated > this.config.minYearCreated));
+  load(): void {
+    this.loading.set(true);
+    this.error.set(null);
+
+
+    this.http
+      .get<BasketballApiResponse>(`${this.config.apiBaseUrl}/search_all_teams.php`, {
+        params: { l: 'NBA' },
+      })
+      .pipe(
+        map((res) =>
+          res.teams.map((t) => ({
+            id: t.idTeam,
+            teamName: t.strTeam,
+            city: t.strLocation,
+            yearCreated: Number(t.intFormedYear),
+            hasWonChampionship: false,
+            numOfPlayers: 15,
+          })),
+        ),
+      )
+      .subscribe({
+        next: (list) => {
+          this.team.set(list);
+          this.loading.set(false);
+        },
+        error: () => {
+          this.error.set('Could not load teams')
+          this.loading.set(false)
+        }
+      });
+  }
+
+  filterYear = computed(() =>
+    this.basketballList().filter((team) => team.yearCreated > this.config.minYearCreated),
+  );
   filterCount = computed(() => this.filterYear().length);
   addTeam(newTeam: basketball): void {
     this.team.update((list) => [...list, newTeam]);
@@ -75,8 +67,8 @@ export class Basketball {
     this.team.update((list) => list.filter((team) => team.id !== id));
   }
 
-  updateTeam(editedTeam: basketball):void {
-    this.team.update((team) => team.map(team => team.id === editedTeam.id ? editedTeam : team))
+  updateTeam(editedTeam: basketball): void {
+    this.team.update((team) => team.map((team) => (team.id === editedTeam.id ? editedTeam : team)));
   }
 }
 

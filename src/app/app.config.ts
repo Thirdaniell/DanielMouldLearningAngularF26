@@ -2,8 +2,6 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
 import { BBALL_CONFIG } from './shard/config/basketball-config';
-import { MockBasketball } from './services/MockBasketballService';
-import { Basketball } from './services/basketball';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -16,6 +14,5 @@ export const appConfig: ApplicationConfig = {
         minYearCreated: 1960,
       },
     },
-    { provide: Basketball, useClass: MockBasketball },
   ],
 };
