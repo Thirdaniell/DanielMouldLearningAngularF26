@@ -2,6 +2,9 @@
   <h2>Basketball Teams</h2>
 
   <nav>
+    @if (loading.isLoading()) {
+      <span>Loading...</span>
+    }
     <a routerLink="/Basketball" routerLinkActive="active">Teams</a>
     <a routerLink="/add-team" routerLinkActive="active">Add Team</a>
     <button (click)="lock.toggle()">
