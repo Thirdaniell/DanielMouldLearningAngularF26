@@ -4,10 +4,16 @@ import { routes } from './app.routes';
 import { BBALL_CONFIG } from './shard/config/basketball-config';
 import {provideHttpClient,withInterceptors} from '@angular/common/http';
 import { loadingInterceptor } from './loading-interceptor';
+import { errorInterceptor } from './error-interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideHttpClient(withInterceptors([loadingInterceptor])),
+    /**
+     * The order of these interceptors doesn't matter for my app due to
+     * the loading interceptor, it always turns itself off when a request is done, even if it didn't work
+     * and the error interceptor passes the error along after showing the banner.
+     */
+    provideHttpClient(withInterceptors([loadingInterceptor, errorInterceptor])),
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withComponentInputBinding()),
     {

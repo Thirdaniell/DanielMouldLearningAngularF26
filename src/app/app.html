@@ -1,4 +1,12 @@
 <div class="container">
+
+  @if ( errors.message() ) {
+    <div class="error-banner">
+      {{ errors.message() }}
+      <button (click)=" errors.clear() ">Dismiss</button>
+    </div>
+  }
+
   <h2>Basketball Teams</h2>
 
   <nav>
