@@ -1,5 +1,5 @@
 @if (basketballDetail(); as b) {
-  <h2>{{b.teamName}}</h2>
+  <h2>{{b.teamName | uppercase}}</h2>
   <p>City: {{b.city}}</p>
   <p>Created: {{b.yearCreated}}</p>
   <p>Has won a Champion: {{b.hasWonChampionship}}</p>

@@ -1,4 +1,4 @@
-<h2>{{Basketball().city}}</h2>
+<h2>{{Basketball().city | slice:0:15}}</h2>
 @switch (Basketball().teamName) {
   @case ('Lakers') {<span class="badge Lakers">Lakers</span>}
   @case ('Celtics') {<span class="badge Celtics">Celtics</span>}

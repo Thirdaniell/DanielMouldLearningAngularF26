@@ -2,9 +2,10 @@ import { Component, inject, OnInit } from '@angular/core';
 import { BasketballListItem } from '../basketball-list-item/basketball-list-item';
 import { Basketball } from '../services/basketball';
 import {basketballEvent} from "../shard/models/basketball-event";
+import { DecimalPipe } from '@angular/common';
 
 @Component({
-  imports: [BasketballListItem],
+  imports: [BasketballListItem, DecimalPipe],
   selector: 'app-basketball-list',
   styleUrl: './basketball-list.css',
   templateUrl: './basketball-list.html',

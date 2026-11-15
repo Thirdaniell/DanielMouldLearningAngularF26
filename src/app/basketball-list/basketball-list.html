@@ -14,7 +14,7 @@
   }
   <button (click)="addTestTeam()">Add Team</button>
 
-  <h3>Filtered Year: {{ filterCount() }}</h3>
+  <h3>Filtered Year: {{ filterCount() | number }}</h3>
   @for (team of filterYear(); track team.id) {
     <p>{{ team.teamName }}</p>
   } @empty {

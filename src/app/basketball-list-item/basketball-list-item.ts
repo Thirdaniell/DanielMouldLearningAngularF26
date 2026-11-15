@@ -3,9 +3,10 @@ import { basketball } from '../shard/models/basketball';
 import { basketballEvent } from '../shard/models/basketball-event';
 import {BasketballList} from '../basketball-list/basketball-list';
 import {RouterLink} from '@angular/router';
+import { SlicePipe } from '@angular/common';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, SlicePipe],
   selector: 'app-basketball-list-item',
   styleUrl: './basketball-list-item.css',
   templateUrl: './basketball-list-item.html',
