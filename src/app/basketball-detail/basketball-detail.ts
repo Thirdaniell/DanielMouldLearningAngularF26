@@ -1,9 +1,10 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { Basketball } from '../services/basketball';
 import { UpperCasePipe } from '@angular/common';
+import { ChampionshipPipe } from '../pipes/championship-pipe';
 
 @Component({
-  imports: [UpperCasePipe],
+  imports: [UpperCasePipe, ChampionshipPipe],
   selector: 'app-basketball-detail',
   styleUrl: './basketball-detail.css',
   templateUrl: './basketball-detail.html',

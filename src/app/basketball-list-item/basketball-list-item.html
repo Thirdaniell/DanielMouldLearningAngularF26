@@ -10,14 +10,14 @@
 }
 
 @if (Basketball().hasWonChampionship !== undefined) {
-  <p>Has Won Championship: {{Basketball().hasWonChampionship}}</p>
+  <p>Has Won Championship: {{Basketball().hasWonChampionship | championship}}</p>
 } @else {
   <p>This team hasn't won a Championship before</p>
 }
 
 
   <a [routerLink]="['/Basketball', Basketball().id]">
-    {{ Basketball().teamName }}
+    {{ Basketball().teamName | truncate:11 }}
   </a>
 
 <a [routerLink]="['/Basketball/edit', Basketball().id]">Edit</a>

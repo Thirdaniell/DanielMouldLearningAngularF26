@@ -2,7 +2,7 @@
   <h2>{{b.teamName | uppercase}}</h2>
   <p>City: {{b.city}}</p>
   <p>Created: {{b.yearCreated}}</p>
-  <p>Has won a Champion: {{b.hasWonChampionship}}</p>
+  <p>Has won a Champion: {{b.hasWonChampionship | championship | uppercase}}</p>
   <p>Number of Players: {{b.numOfPlayers}}</p>
 } @else {
   <p>No more teams Here</p>
