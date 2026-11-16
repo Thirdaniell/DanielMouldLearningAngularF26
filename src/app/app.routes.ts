@@ -1,13 +1,21 @@
 import { Routes } from '@angular/router';
 import { BasketballList } from './basketball-list/basketball-list';
-import { BasketballDetail } from './basketball-detail/basketball-detail';
-import { BasketballForm } from './basketball-form/basketball-form';
+
 import { editGuard } from './edit-guard';
 
 export const routes: Routes = [
   { path: 'Basketball', component: BasketballList},
-  { path: 'Basketball/:basketballId', component: BasketballDetail },
-  { path: 'add-team', component: BasketballForm },
+  {
+    path: 'Basketball/:basketballId',
+    loadComponent: () => import('./basketball-detail/basketball-detail').then(m => m.BasketballDetail)
+  },
+  {
+    path: 'add-team',
+    loadComponent: () => import('./basketball-form/basketball-form').then(m => m.BasketballForm)
+  },
   { path: '', redirectTo: '/Basketball', pathMatch: 'full' },
-  { path: 'Basketball/edit/:basketballId', component: BasketballForm, canActivate: [editGuard] },
+  {
+    path: 'Basketball/edit/:basketballId', canActivate: [editGuard],
+    loadComponent: () => import('./basketball-form/basketball-form').then(m => m.BasketballForm)
+  },
 ];

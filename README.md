@@ -75,3 +75,28 @@ I also set defaults for the value that the API doesn't provide (e.g ⇒ hasWonCh
 
 #### Data
 My changes are only stored in the app’s memory, and nothing is sent to TheSportsDB API. When the page refreshes, it deletes the data and calls the api for the new unedited data, so the app loads the teams from the API again.
+
+## Lazy Loading
+
+### Before
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-KLQ6P6LE.js    | main          | 320.87 kB |                84.92 kB
+styles-5INURTSO.css | styles        |   0 bytes |                 0 bytes
+
+                    | Initial total | 320.87 kB |                84.92 kB
+
+### After
+Initial chunk files | Names             |  Raw size | Estimated transfer size
+chunk-LCPILUPD.js   | -                 | 179.68 kB |                52.78 kB
+chunk-AQY34BDA.js   | -                 |  91.15 kB |                23.19 kB
+main-AAETUDTC.js    | main              |   7.78 kB |                 2.54 kB
+chunk-XIJSTCJS.js   | -                 | 250 bytes |               250 bytes
+styles-5INURTSO.css | styles            |   0 bytes |                 0 bytes
+
+                    | Initial total     | 278.86 kB |                78.76 kB
+
+Lazy chunk files    | Names             |  Raw size | Estimated transfer size
+chunk-3AMPQTNT.js   | basketball-form   |  43.90 kB |                 9.90 kB
+chunk-XUUXOBHB.js   | basketball-detail |   1.13 kB |               584 bytes
+
+After switching the Basketball detail page and the Basketball form to loadComponent, the build split them into their own lazy chunks, and the initial download dropped from 320 kB to 278 kB.
