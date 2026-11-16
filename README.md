@@ -100,3 +100,11 @@ chunk-3AMPQTNT.js   | basketball-form   |  43.90 kB |                 9.90 kB
 chunk-XUUXOBHB.js   | basketball-detail |   1.13 kB |               584 bytes
 
 After switching the Basketball detail page and the Basketball form to loadComponent, the build split them into their own lazy chunks, and the initial download dropped from 320 kB to 278 kB.
+
+## Lifestyle
+**Reading the id in the constructor:**
+Putting this.basketballId() in the constructor threw error NG8118 because required inputs don't exist yet when it runs. That's why ngOnInit is needed. the ID only gets passed down after initialization.
+It fired just from leaving the page
+
+**What caused ngOnDestroy:**
+It fired just from leaving the page. Turns out the router completely scraps the component when you navigate away and builds a brand-new one from scratch every time you come back.

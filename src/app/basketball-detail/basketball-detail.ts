@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, OnDestroy, OnInit } from '@angular/core';
 import { Basketball } from '../services/basketball';
 import { UpperCasePipe } from '@angular/common';
 import { ChampionshipPipe } from '../pipes/championship-pipe';
@@ -9,8 +9,22 @@ import { ChampionshipPipe } from '../pipes/championship-pipe';
   styleUrl: './basketball-detail.css',
   templateUrl: './basketball-detail.html',
 })
-export class BasketballDetail {
+export class BasketballDetail implements OnInit, OnDestroy {
   basketballId = input.required<string>();
+
+  private openAt = 0;
+  private teamName = '';
+
+  ngOnInit(): void {
+    const team = this.service.basketballList().find((t) => t.id === this.basketballId());
+    this.teamName = team ? team.teamName : 'unknown team';
+    this.openAt = Date.now();
+    console.log(`[lifecycle] opened: ${this.teamName}`);
+  }
+  ngOnDestroy(): void {
+    const seconds = Math.round((Date.now() - this.openAt) / 1000);
+    console.log(`[lifecycle] closed: ${this.teamName} after ${seconds} seconds`);
+  }
 
   private service = inject(Basketball);
 
