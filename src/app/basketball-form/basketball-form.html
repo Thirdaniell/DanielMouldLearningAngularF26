@@ -4,7 +4,7 @@
   <h2>Add Team</h2>
 }
 <form [formGroup]="basketballForm" (ngSubmit)="onSubmit()">
-  <input formControlName="teamName" placeholder="Team Name">
+  <input #firstField formControlName="teamName" placeholder="Team Name">
   @if (basketballForm.controls['teamName'].touched) {
     @if (basketballForm.controls['teamName'].hasError('required')) {
       <p class="error">Team name is required.</p>

@@ -1,4 +1,4 @@
-import { Component, effect, inject, input } from '@angular/core';
+import { afterNextRender, Component, effect, ElementRef, inject, input, viewChild } from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -35,34 +35,41 @@ function nameNotCity(group: AbstractControl): ValidationErrors | null {
   templateUrl: './basketball-form.html',
 })
 export class BasketballForm {
+  private firstField = viewChild<ElementRef<HTMLInputElement>>('firstField');
   private fb = inject(FormBuilder);
   private service = inject(Basketball);
-  private router = inject(Router)
+  private router = inject(Router);
 
   basketballId = input<string>();
 
-  basketballForm: FormGroup = this.fb.group({
-    teamName: ['', [Validators.required, Validators.minLength(2)]],
-    city: ['', [Validators.required]],
-    yearCreated: [2000, [notInFuture]],
-    hasWonChampionship: [false],
-    numOfPlayers: [15],
-  },
-    {validators: nameNotCity}
+
+
+  basketballForm: FormGroup = this.fb.group(
+    {
+      teamName: ['', [Validators.required, Validators.minLength(2)]],
+      city: ['', [Validators.required]],
+      yearCreated: [2000, [notInFuture]],
+      hasWonChampionship: [false],
+      numOfPlayers: [15],
+    },
+    { validators: nameNotCity },
   );
   constructor() {
     effect(() => {
       const id = this.basketballId();
       if (id) {
-        const team = this.service.basketballList().find(t => t.id ===id);
+        const team = this.service.basketballList().find((t) => t.id === id);
         if (team) {
           this.basketballForm.patchValue(team);
         }
       }
     });
+    //Puts the cursor in the first field after the form is drawn; ngOnInit runs too early because the input isn't in the DOM yet.
+    afterNextRender(() => {
+      this.firstField()?.nativeElement.focus();
+    })
   }
   protected onSubmit() {
-
     if (this.basketballForm.invalid) {
       return;
     }
@@ -71,11 +78,11 @@ export class BasketballForm {
     const id = this.basketballId();
 
     if (id) {
-      this.service.updateTeam({id: id, ...value})
-      this.router.navigate(['/Basketball', id])
-    }else {
-      this.service.addTeam({id: crypto.randomUUID(), ...value});
-      this.basketballForm.reset({yearCreated: 2000, hasWonChampionship: false, numOfPlayers: 15});
+      this.service.updateTeam({ id: id, ...value });
+      this.router.navigate(['/Basketball', id]);
+    } else {
+      this.service.addTeam({ id: crypto.randomUUID(), ...value });
+      this.basketballForm.reset({ yearCreated: 2000, hasWonChampionship: false, numOfPlayers: 15 });
     }
   }
 }
