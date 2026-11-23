@@ -3,9 +3,10 @@ import { BasketballListItem } from '../basketball-list-item/basketball-list-item
 import { Basketball } from '../services/basketball';
 import {basketballEvent} from "../shard/models/basketball-event";
 import { DecimalPipe } from '@angular/common';
+import { Highlight} from '../directives/highlight';
 
 @Component({
-  imports: [BasketballListItem, DecimalPipe],
+  imports: [BasketballListItem, DecimalPipe, Highlight],
   selector: 'app-basketball-list',
   styleUrl: './basketball-list.css',
   templateUrl: './basketball-list.html',
