@@ -6,9 +6,10 @@ import {RouterLink} from '@angular/router';
 import { SlicePipe } from '@angular/common';
 import { ChampionshipPipe } from '../pipes/championship-pipe';
 import { TruncatePipe } from '../pipes/truncate-pipe';
+import { Confirm } from '../directives/confirm';
 
 @Component({
-  imports: [RouterLink, SlicePipe, ChampionshipPipe, TruncatePipe],
+  imports: [RouterLink, SlicePipe, ChampionshipPipe, TruncatePipe, Confirm],
   selector: 'app-basketball-list-item',
   styleUrl: './basketball-list-item.css',
   templateUrl: './basketball-list-item.html',
@@ -26,8 +27,7 @@ export class BasketballListItem {
     this.basketballEvent.emit({ id: this.Basketball().id, action: 'favourited' });
   }
 
-  remove(event: MouseEvent) {
-    event.stopPropagation();
+  remove() {
     this.basketballEvent.emit({ id: this.Basketball().id, action: 'removed' });
   }
 

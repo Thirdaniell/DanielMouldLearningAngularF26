@@ -24,4 +24,4 @@
 
 <button (click)="open()">Open</button>
 <button (click)="favourite()">Favorite</button>
-<button (click)="remove($event)">Remove</button>
+<button type="button" appConfirm="Remove this team?" (confirmed)="remove()">Remove</button>
