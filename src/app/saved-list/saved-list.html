@@ -1,0 +1,7 @@
+<h2>Saved Teams</h2>
+
+@for (team of savedTeams(); track team.id) {
+  <p><a [routerLink]="['/Basketball', team.id]">{{team.teamName}}</a></p>
+} @empty {
+  <p>You haven't saved any teams</p>
+}

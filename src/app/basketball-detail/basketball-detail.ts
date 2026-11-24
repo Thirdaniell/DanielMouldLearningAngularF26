@@ -2,6 +2,7 @@ import { Component, computed, inject, input, OnDestroy, OnInit } from '@angular/
 import { Basketball } from '../services/basketball';
 import { UpperCasePipe } from '@angular/common';
 import { ChampionshipPipe } from '../pipes/championship-pipe';
+import { SavedService } from '../services/saved';
 
 @Component({
   imports: [UpperCasePipe, ChampionshipPipe],
@@ -14,6 +15,7 @@ export class BasketballDetail implements OnInit, OnDestroy {
 
   private openAt = 0;
   private teamName = '';
+  private saved = inject(SavedService);
 
   ngOnInit(): void {
     const team = this.service.basketballList().find((t) => t.id === this.basketballId());
@@ -31,4 +33,12 @@ export class BasketballDetail implements OnInit, OnDestroy {
   basketballDetail = computed(() =>
     this.service.basketballList().find((b) => b.id === this.basketballId()),
   );
+
+  protected toggleSaved(): void {
+    this.saved.toggle(this.basketballId());
+  }
+
+  protected isSaved(): boolean {
+    return this.saved.isSaved(this.basketballId())
+  }
 }

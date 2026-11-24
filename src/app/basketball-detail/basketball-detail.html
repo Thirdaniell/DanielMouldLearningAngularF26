@@ -4,6 +4,9 @@
   <p>Created: {{b.yearCreated}}</p>
   <p>Has won a Champion: {{b.hasWonChampionship | championship | uppercase}}</p>
   <p>Number of Players: {{b.numOfPlayers}}</p>
+  <button type="button" (click)="toggleSaved()">
+    {{ isSaved() ? 'Unsave' : 'Save' }}
+  </button>
 } @else {
   <p>No more teams Here</p>
 }

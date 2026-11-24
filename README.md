@@ -108,3 +108,9 @@ It fired just from leaving the page
 
 **What caused ngOnDestroy:**
 It fired just from leaving the page. Turns out the router completely scraps the component when you navigate away and builds a brand-new one from scratch every time you come back.
+
+
+## localStorage
+
+I saved the teamIds and the edit lock settings because they are things the user sets, and they would be lost on refresh, while the team data comes from the API and can be fetched again.
+passwords or login tokens are not stored, because any script on the page can read localStorage
