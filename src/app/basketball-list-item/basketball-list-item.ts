@@ -7,12 +7,14 @@ import { SlicePipe } from '@angular/common';
 import { ChampionshipPipe } from '../pipes/championship-pipe';
 import { TruncatePipe } from '../pipes/truncate-pipe';
 import { Confirm } from '../directives/confirm';
+import {Highlight} from '../directives/highlight';
 
 @Component({
   imports: [RouterLink, SlicePipe, ChampionshipPipe, TruncatePipe, Confirm],
   selector: 'app-basketball-list-item',
   styleUrl: './basketball-list-item.css',
   templateUrl: './basketball-list-item.html',
+  hostDirectives: [{ directive: Highlight, inputs: ['appHighlight: highlightColour'] }],
 })
 export class BasketballListItem {
   Basketball = input.required<basketball>();
