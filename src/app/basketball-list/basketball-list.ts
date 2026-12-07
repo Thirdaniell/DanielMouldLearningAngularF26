@@ -4,9 +4,11 @@ import { Basketball } from '../services/basketball';
 import {basketballEvent} from "../shard/models/basketball-event";
 import { DecimalPipe } from '@angular/common';
 import { Highlight} from '../directives/highlight';
+import { MatProgressBar } from '@angular/material/progress-bar';
+import { MatButton } from '@angular/material/button';
 
 @Component({
-  imports: [BasketballListItem, DecimalPipe, Highlight],
+  imports: [BasketballListItem, DecimalPipe, Highlight, MatProgressBar, MatButton],
   selector: 'app-basketball-list',
   styleUrl: './basketball-list.css',
   templateUrl: './basketball-list.html',

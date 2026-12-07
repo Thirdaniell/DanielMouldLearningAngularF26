@@ -8,9 +8,23 @@ import { ChampionshipPipe } from '../pipes/championship-pipe';
 import { TruncatePipe } from '../pipes/truncate-pipe';
 import { Confirm } from '../directives/confirm';
 import {Highlight} from '../directives/highlight';
+import {MatButton} from '@angular/material/button';
+import {MatCard, MatCardActions, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
 
 @Component({
-  imports: [RouterLink, SlicePipe, ChampionshipPipe, TruncatePipe, Confirm],
+  imports: [
+    RouterLink,
+    SlicePipe,
+    ChampionshipPipe,
+    TruncatePipe,
+    Confirm,
+    MatButton,
+    MatCard,
+    MatCardHeader,
+    MatCardTitle,
+    MatCardContent,
+    MatCardActions,
+  ],
   selector: 'app-basketball-list-item',
   styleUrl: './basketball-list-item.css',
   templateUrl: './basketball-list-item.html',

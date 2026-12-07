@@ -1,27 +1,49 @@
-<h2>{{Basketball().city | slice:0:15}}</h2>
-@switch (Basketball().teamName) {
-  @case ('Lakers') {<span class="badge Lakers">Lakers</span>}
-  @case ('Celtics') {<span class="badge Celtics">Celtics</span>}
-  @case ('Bulls') {<span class="badge Bulls">Bulls</span>}
-  @case ('Knicks') {<span class= "badge Knicks">Knicks</span>}
-  @case ('Spurs') {<span class="badge Spurs">Spurs</span>}
-  @case ('76ers') {<span class="badge 76ers">76ers</span>}
-  @default {<span class="badge">Basketball</span>}
-}
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>
+      {{ Basketball().city | slice:0:15 }}
+    </mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    @switch (Basketball().teamName) {
+      @case ('Lakers') {
+        <span class="badge Lakers">Lakers</span>
+      }
+      @case ('Celtics') {
+        <span class="badge Celtics">Celtics</span>
+      }
+      @case ('Bulls') {
+        <span class="badge Bulls">Bulls</span>
+      }
+      @case ('Knicks') {
+        <span class="badge Knicks">Knicks</span>
+      }
+      @case ('Spurs') {
+        <span class="badge Spurs">Spurs</span>
+      }
+      @case ('76ers') {
+        <span class="badge 76ers">76ers</span>
+      }
+      @default {
+        <span class="badge">Basketball</span>
+      }
+    }
 
-@if (Basketball().hasWonChampionship !== undefined) {
-  <p>Has Won Championship: {{Basketball().hasWonChampionship | championship}}</p>
-} @else {
-  <p>This team hasn't won a Championship before</p>
-}
+    @if (Basketball().hasWonChampionship !== undefined) {
+      <p>Has Won Championship: {{ Basketball().hasWonChampionship | championship }}</p>
+    } @else {
+      <p>This team hasn't won a Championship before</p>
+    }
+  </mat-card-content>
+  <mat-card-actions>
+    <a [routerLink]="['/Basketball', Basketball().id]">
+      {{ Basketball().teamName | truncate:11 }}
+    </a>
 
+    <a [routerLink]="['/Basketball/edit', Basketball().id]">Edit</a>
 
-  <a [routerLink]="['/Basketball', Basketball().id]">
-    {{ Basketball().teamName | truncate:11 }}
-  </a>
-
-<a [routerLink]="['/Basketball/edit', Basketball().id]">Edit</a>
-
-<button (click)="open()">Open</button>
-<button (click)="favourite()">Favorite</button>
-<button type="button" appConfirm="Remove this team?" (confirmed)="remove()">Remove</button>
+    <button matButton="outlined" (click)="open()">Open</button>
+    <button matButton="tonal" (click)="favourite()">Favorite</button>
+    <button matButton="elevated" type="button" appConfirm="Remove this team?" (confirmed)="remove()">Remove</button>
+  </mat-card-actions>
+</mat-card>

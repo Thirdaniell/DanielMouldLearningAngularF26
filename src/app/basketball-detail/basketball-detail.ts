@@ -3,9 +3,10 @@ import { Basketball } from '../services/basketball';
 import { UpperCasePipe } from '@angular/common';
 import { ChampionshipPipe } from '../pipes/championship-pipe';
 import { SavedService } from '../services/saved';
+import {MatButton} from "@angular/material/button";
 
 @Component({
-  imports: [UpperCasePipe, ChampionshipPipe],
+  imports: [UpperCasePipe, ChampionshipPipe, MatButton],
   selector: 'app-basketball-detail',
   styleUrl: './basketball-detail.css',
   templateUrl: './basketball-detail.html',
@@ -39,6 +40,6 @@ export class BasketballDetail implements OnInit, OnDestroy {
   }
 
   protected isSaved(): boolean {
-    return this.saved.isSaved(this.basketballId())
+    return this.saved.isSaved(this.basketballId());
   }
 }

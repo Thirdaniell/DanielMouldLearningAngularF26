@@ -117,3 +117,9 @@ passwords or login tokens are not stored, because any script on the page can rea
 
 ## Angular Material
 I chose the HEX color (#E8730C) because it matches my theme being about basketball. (Mostly because a basketball is orange)
+
+| Component    | Where it's used                                                    |
+|--------------|--------------------------------------------------------------------|
+| Button       | In the Team card and detail page                                   |
+| Card         | In the Team card component (basketball-list-item) on the list page |
+| Progress bar | In List page, shown while teams load from the API                  |
