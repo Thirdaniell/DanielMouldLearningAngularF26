@@ -4,34 +4,44 @@
   <h2>Add Team</h2>
 }
 <form [formGroup]="basketballForm" (ngSubmit)="onSubmit()">
-  <input #firstField formControlName="teamName" placeholder="Team Name">
-  @if (basketballForm.controls['teamName'].touched) {
-    @if (basketballForm.controls['teamName'].hasError('required')) {
-      <p class="error">Team name is required.</p>
-    }
-    @if (basketballForm.controls['teamName'].hasError('minlength')) {
-      <p class="error">Team name must be at least 2 Characters</p>
-    }
-  }
-  <input formControlName="city" placeholder="City">
-  @if (basketballForm.controls['city'].touched && basketballForm.controls['city'].hasError('required')) {
-      <p class="error">City is required</p>
-  }
-  <input type="number" formControlName="yearCreated" placeholder="Found year">
-  @if (basketballForm.controls['yearCreated'].touched && basketballForm.controls['yearCreated'].hasError('futureYear')) {
-    <p class="error">Founded year can't be in the future.</p>
-  }
-  <label>
-    <input type="checkbox" formControlName="hasWonChampionship">
-    Has won a Championship
-  </label>
-  <input type="number" formControlName="numOfPlayers" placeholder="Num of Players">
+  <mat-form-field appearance="outline">
+    <mat-label>Team name</mat-label>
+    <input matInput #firstField formControlName="teamName">
+    <mat-hint>The Team's full name</mat-hint>
 
-  @if ((basketballForm.controls['teamName'].touched || basketballForm.controls['city'].touched)
-  && basketballForm.hasError('sameAsCity')) {
-    <p class="error">Team name can't be the same as the city.</p>
-  }
-  <button type="submit" [disabled]="basketballForm.invalid">
-    {{basketballId() ? 'Save Changes' : 'Add Team'}}
+    @if (basketballForm.controls['teamName'].hasError('required')) {
+      <mat-error>Team name is required.</mat-error>
+    } @else if (basketballForm.controls['teamName'].hasError('minlength')) {
+      <mat-error>Team name must be at least 2 Characters</mat-error>
+    }
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>City</mat-label>
+    <input matInput formControlName="city">
+    @if (basketballForm.controls['city'].hasError('required')) {
+      <mat-error>City is required</mat-error>
+    }
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Year Founded</mat-label>
+    <input matInput type="number" formControlName="yearCreated">
+    @if (basketballForm.controls['yearCreated'].hasError('futureYear')) {
+      <mat-error>Founded year can't be in the future.</mat-error>
+    }
+  </mat-form-field>
+  <mat-checkbox formControlName="hasWonChampionship">
+    Has won a Championship
+  </mat-checkbox>
+  <mat-form-field appearance="outline">
+    <mat-label>Num of Players</mat-label>
+    <input matInput type="number" formControlName="numOfPlayers">
+  </mat-form-field>
+    @if ((basketballForm.controls['teamName'].touched || basketballForm.controls['city'].touched)
+    && basketballForm.hasError('sameAsCity')) {
+      <p class="error">Team name can't be the same as the city.</p>
+    }
+
+  <button matButton="filled" type="submit" [disabled]="basketballForm.invalid">
+    {{ basketballId() ? 'Save Changes' : 'Add Team' }}
   </button>
 </form>

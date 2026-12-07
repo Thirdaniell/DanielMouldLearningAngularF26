@@ -9,6 +9,10 @@ import {
 } from '@angular/forms';
 import {Basketball} from '../services/basketball';
 import { Router } from '@angular/router';
+import {MatError, MatFormField, MatHint, MatInput, MatLabel} from "@angular/material/input";
+import {MatCheckbox} from "@angular/material/checkbox";
+import {MatButton} from "@angular/material/button";
+
 
 function notInFuture(control: AbstractControl): ValidationErrors | null {
   const year = control.value;
@@ -29,7 +33,16 @@ function nameNotCity(group: AbstractControl): ValidationErrors | null {
 }
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [
+    ReactiveFormsModule,
+    MatFormField,
+    MatLabel,
+    MatInput,
+    MatHint,
+    MatError,
+    MatCheckbox,
+    MatButton,
+  ],
   selector: 'app-basketball-form',
   styleUrl: './basketball-form.css',
   templateUrl: './basketball-form.html',
@@ -41,8 +54,6 @@ export class BasketballForm {
   private router = inject(Router);
 
   basketballId = input<string>();
-
-
 
   basketballForm: FormGroup = this.fb.group(
     {
@@ -67,7 +78,7 @@ export class BasketballForm {
     //Puts the cursor in the first field after the form is drawn; ngOnInit runs too early because the input isn't in the DOM yet.
     afterNextRender(() => {
       this.firstField()?.nativeElement.focus();
-    })
+    });
   }
   protected onSubmit() {
     if (this.basketballForm.invalid) {
