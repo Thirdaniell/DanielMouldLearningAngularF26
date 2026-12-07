@@ -128,3 +128,9 @@ I chose the HEX color (#E8730C) because it matches my theme being about basketba
 | Snack bar    | Messages after a team is added, edited, removed, saved or unsaved    |
 
 I used the client-side pagination because TheSportsDB's team sends back all the teams at once and doesn't have a limit parameter, so i load the full list that is sent and then show the current page with 'computer()' that slices it.
+
+### Desktop
+![Desktop view with toolbar links](screenshots/desktop.png)
+
+### Phone
+![Phone view with menu button and sidenav](screenshots/phone.png)

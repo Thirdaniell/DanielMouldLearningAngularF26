@@ -1,27 +1,49 @@
-<div class="container">
+<mat-sidenav-container>
+  <mat-sidenav #drawer mode="over">
+    <mat-nav-list (click)="drawer.close()">
+      <!-- NEW: the same 3 links as list items -->
+      <a mat-list-item routerLink="/Basketball">Teams</a>
+      <a mat-list-item routerLink="/add-team">Add Team</a>
+      <a mat-list-item routerLink="/saved">Saved</a>
+    </mat-nav-list>
+  </mat-sidenav>
 
-  @if ( errors.message() ) {
-    <div class="error-banner">
-      {{ errors.message() }}
-      <button (click)=" errors.clear() ">Dismiss</button>
+  <mat-sidenav-content>
+    <mat-toolbar>
+      @if (isHandset()) {
+        <button matIconButton aria-label="(your label)" (click)="drawer.toggle()">
+          <mat-icon>menu</mat-icon>
+        </button>
+      }
+      <span>Basketball Teams</span>
+      <span class="spacer"></span>
+
+      @if (!isHandset()) {
+        <a matButton routerLink="/Basketball" routerLinkActive="active">Teams</a>
+        <a matButton routerLink="/add-team" routerLinkActive="active">Add Team</a>
+        <a matButton routerLink="/saved" routerLinkActive="active">Saved</a>
+      }
+
+      <!-- moved from your old <nav> -->
+      @if (loading.isLoading()) {
+        <span>Loading...</span>
+      }
+      <button matButton (click)="lock.toggle()">
+        {{ lock.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
+      </button>
+    </mat-toolbar>
+
+    <div class="container">
+      @if (errors.message()) {
+        <div class="error-banner">
+          {{ errors.message() }}
+          <button (click)="errors.clear()">Dismiss</button>
+        </div>
+      }
+
+      <p>Any changes are saved only to this device</p>
+
+      <router-outlet />
     </div>
-  }
-
-  <h2>Basketball Teams</h2>
-
-  <nav>
-    @if (loading.isLoading()) {
-      <span>Loading...</span>
-    }
-    <a routerLink="/Basketball" routerLinkActive="active">Teams</a>
-    <a routerLink="/add-team" routerLinkActive="active">Add Team</a>
-    <a routerLink="/saved" routerLinkActive="active">Saved</a>
-    <button (click)="lock.toggle()">
-      {{lock.guardEnabled() ? 'Unlock Editing' : 'Lock Editing'}}
-    </button>
-  </nav>
-  <p>Any changes are saved only to this device</p>
-
-  <router-outlet />
-
-</div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
