@@ -114,3 +114,6 @@ It fired just from leaving the page. Turns out the router completely scraps the 
 
 I saved the teamIds and the edit lock settings because they are things the user sets, and they would be lost on refresh, while the team data comes from the API and can be fetched again.
 passwords or login tokens are not stored, because any script on the page can read localStorage
+
+## Angular Material
+I chose the HEX color (#E8730C) because it matches my theme being about basketball. (Mostly because a basketball is orange)

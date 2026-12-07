@@ -7,7 +7,7 @@
     <p class="error">{{error()}}</p>
   } @else {
     @for (basketball of basketballList(); track basketball.id) {
-      <app-basketball-list-item highlightColour="lightblue" [Basketball]="basketball" (basketballEvent)="onBasketballEvent($event)"></app-basketball-list-item>
+      <app-basketball-list-item highlightColour="var(--mat-sys-primary-container)" [Basketball]="basketball" (basketballEvent)="onBasketballEvent($event)"></app-basketball-list-item>
     } @empty {
       <p>No more teams to Display</p>
     }
