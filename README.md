@@ -123,3 +123,6 @@ I chose the HEX color (#E8730C) because it matches my theme being about basketba
 | Button       | In the Team card and detail page                                   |
 | Card         | In the Team card component (basketball-list-item) on the list page |
 | Progress bar | In List page, shown while teams load from the API                  |
+| Paginator    | List page, pages through the teams                                 |
+
+I used the client-side pagination because TheSportsDB's team sends back all the teams at once and doesn't have a limit parameter, so i load the full list that is sent and then show the current page with 'computer()' that slices it.

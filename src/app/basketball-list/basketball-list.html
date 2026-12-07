@@ -6,11 +6,19 @@
   } @else if (error()) {
     <p class="error">{{error()}}</p>
   } @else {
-    @for (basketball of basketballList(); track basketball.id) {
+    @for (basketball of pagedTeams(); track basketball.id) {
       <app-basketball-list-item highlightColour="var(--mat-sys-primary-container)" [Basketball]="basketball" (basketballEvent)="onBasketballEvent($event)"></app-basketball-list-item>
     } @empty {
       <p>No more teams to Display</p>
     }
+
+    <mat-paginator
+      [length]="basketballList().length"
+      [pageIndex]="pageIndex()"
+      [pageSize]="pageSize()"
+      [pageSizeOptions]="[5, 10, 20]"
+      (page)="onPage($event)"
+      aria-label="Select page of teams" />
   }
   <button matButton="outlined" (click)="addTestTeam()">Add Team</button>
   <h3>Filtered Year: {{ filterCount() | number }}</h3>

@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { BasketballListItem } from '../basketball-list-item/basketball-list-item';
 import { Basketball } from '../services/basketball';
 import {basketballEvent} from "../shard/models/basketball-event";
@@ -6,9 +6,11 @@ import { DecimalPipe } from '@angular/common';
 import { Highlight} from '../directives/highlight';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { MatButton } from '@angular/material/button';
+import { MatPaginator,PageEvent } from '@angular/material/paginator';
+
 
 @Component({
-  imports: [BasketballListItem, DecimalPipe, Highlight, MatProgressBar, MatButton],
+  imports: [BasketballListItem, DecimalPipe, Highlight, MatProgressBar, MatButton, MatPaginator],
   selector: 'app-basketball-list',
   styleUrl: './basketball-list.css',
   templateUrl: './basketball-list.html',
@@ -23,6 +25,9 @@ export class BasketballList implements OnInit {
 
   protected filterYear = this.basketballService.filterYear;
   protected filterCount = this.basketballService.filterCount;
+
+  protected pageIndex = signal(0);
+  protected pageSize = signal(5);
 
   loading = this.basketballService.loading;
   error = this.basketballService.error;
@@ -42,5 +47,15 @@ export class BasketballList implements OnInit {
     if (event.action === 'removed') {
       this.basketballService.removeTeam(event.id);
     }
+  }
+
+  protected pagedTeams = computed(() => {
+    const start = this.pageIndex() * this.pageSize();
+    return this.basketballList().slice(start, start + this.pageSize());
+  });
+
+  protected onPage(e: PageEvent): void {
+    this.pageIndex.set(e.pageIndex);
+    this.pageSize.set(e.pageSize);
   }
 }
