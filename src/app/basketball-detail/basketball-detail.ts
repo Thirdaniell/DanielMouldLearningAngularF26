@@ -4,6 +4,7 @@ import { UpperCasePipe } from '@angular/common';
 import { ChampionshipPipe } from '../pipes/championship-pipe';
 import { SavedService } from '../services/saved';
 import {MatButton} from "@angular/material/button";
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   imports: [UpperCasePipe, ChampionshipPipe, MatButton],
@@ -17,7 +18,7 @@ export class BasketballDetail implements OnInit, OnDestroy {
   private openAt = 0;
   private teamName = '';
   private saved = inject(SavedService);
-
+  private snackBar = inject(MatSnackBar);
   ngOnInit(): void {
     const team = this.service.basketballList().find((t) => t.id === this.basketballId());
     this.teamName = team ? team.teamName : 'unknown team';
@@ -37,6 +38,7 @@ export class BasketballDetail implements OnInit, OnDestroy {
 
   protected toggleSaved(): void {
     this.saved.toggle(this.basketballId());
+    this.snackBar.open(this.isSaved() ? 'Team saved' : 'Team unsaved', 'OK', { duration: 3000 });
   }
 
   protected isSaved(): boolean {

@@ -118,11 +118,13 @@ passwords or login tokens are not stored, because any script on the page can rea
 ## Angular Material
 I chose the HEX color (#E8730C) because it matches my theme being about basketball. (Mostly because a basketball is orange)
 
-| Component    | Where it's used                                                    |
-|--------------|--------------------------------------------------------------------|
-| Button       | In the Team card and detail page                                   |
-| Card         | In the Team card component (basketball-list-item) on the list page |
-| Progress bar | In List page, shown while teams load from the API                  |
-| Paginator    | List page, pages through the teams                                 |
+| Component    | Where it's used                                                      |
+|--------------|----------------------------------------------------------------------|
+| Button       | In the Team card and detail page                                     |
+| Card         | In the Team card component (basketball-list-item) on the list page   |
+| Progress bar | In List page, shown while teams load from the API                    |
+| Paginator    | List page, pages through the teams                                   |
+| Dialog       | Confirm dialog that opens before a team is removed (from appConfirm) |
+| Snack bar    | Messages after a team is added, edited, removed, saved or unsaved    |
 
 I used the client-side pagination because TheSportsDB's team sends back all the teams at once and doesn't have a limit parameter, so i load the full list that is sent and then show the current page with 'computer()' that slices it.

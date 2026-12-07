@@ -7,7 +7,7 @@ import { Highlight} from '../directives/highlight';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { MatButton } from '@angular/material/button';
 import { MatPaginator,PageEvent } from '@angular/material/paginator';
-
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   imports: [BasketballListItem, DecimalPipe, Highlight, MatProgressBar, MatButton, MatPaginator],
@@ -21,6 +21,7 @@ export class BasketballList implements OnInit {
   }
 
   private basketballService = inject(Basketball);
+  private snackBar = inject(MatSnackBar);
   protected basketballList = this.basketballService.basketballList;
 
   protected filterYear = this.basketballService.filterYear;
@@ -41,11 +42,13 @@ export class BasketballList implements OnInit {
       hasWonChampionship: true,
       numOfPlayers: 15,
     });
+    this.snackBar.open('Team added', 'OK', { duration: 3000 });
   }
 
   protected onBasketballEvent(event: basketballEvent) {
     if (event.action === 'removed') {
       this.basketballService.removeTeam(event.id);
+      this.snackBar.open('Team removed', 'OK', { duration: 3000 });
     }
   }
 

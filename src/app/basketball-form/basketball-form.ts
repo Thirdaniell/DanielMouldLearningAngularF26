@@ -12,6 +12,7 @@ import { Router } from '@angular/router';
 import {MatError, MatFormField, MatHint, MatInput, MatLabel} from "@angular/material/input";
 import {MatCheckbox} from "@angular/material/checkbox";
 import {MatButton} from "@angular/material/button";
+import {MatSnackBar} from "@angular/material/snack-bar";
 
 
 function notInFuture(control: AbstractControl): ValidationErrors | null {
@@ -52,6 +53,7 @@ export class BasketballForm {
   private fb = inject(FormBuilder);
   private service = inject(Basketball);
   private router = inject(Router);
+  private snackBar = inject(MatSnackBar);
 
   basketballId = input<string>();
 
@@ -91,8 +93,10 @@ export class BasketballForm {
     if (id) {
       this.service.updateTeam({ id: id, ...value });
       this.router.navigate(['/Basketball', id]);
+      this.snackBar.open('Team updated', 'OK', { duration: 3000 });
     } else {
       this.service.addTeam({ id: crypto.randomUUID(), ...value });
+      this.snackBar.open('Team added', 'OK', { duration: 3000 });
       this.basketballForm.reset({ yearCreated: 2000, hasWonChampionship: false, numOfPlayers: 15 });
     }
   }
